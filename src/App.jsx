@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, Globe, Briefcase, Atom, Music, Palette, Code, GraduationCap } from "lucide-react";
-import ThreeCanvas from "./ThreeCanvas";
 import "./index.css";
 
 const projects = [
@@ -50,7 +49,6 @@ export default function App() {
       <body className="min-h-screen bg-[var(--bg)] text-[var(--fg)] transition-colors duration-300">
         {/* Hero Section */}
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 md:px-12" data-testid="hero">
-          <ThreeCanvas />
           <div className="relative w-full max-w-4xl mx-auto text-center opacity-0">
             <motion.div
               className="relative transform transform-gpu"
