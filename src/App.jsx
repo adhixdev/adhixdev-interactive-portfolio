@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence, useAnim } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, Globe, Briefcase, Atom, Music, Palette, Code, GraduationCap } from "lucide-react";
+import ThreeCanvas from "./ThreeCanvas";
 import "./index.css";
 
 const projects = [
@@ -49,6 +50,7 @@ export default function App() {
       <body className="min-h-screen bg-[var(--bg)] text-[var(--fg)] transition-colors duration-300">
         {/* Hero Section */}
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 md:px-12" data-testid="hero">
+          <ThreeCanvas />
           <div className="relative w-full max-w-4xl mx-auto text-center opacity-0">
             <motion.div
               className="relative transform transform-gpu"
@@ -61,48 +63,6 @@ export default function App() {
                 Computer Science Graduate | People-Facing Tech & Operations Enthusiast
               </p>
             </motion.div>
-
-            {/* Animated particles background */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              {Array.from({ length: 8 }, (_, i) => (
-                <motion.div
-                  key={i}
-                  className="absolute rounded-full opacity-20"
-                  style={{
-                    width: Math.random() * 20 + 10,
-                    height: Math.random() * 20 + 10,
-                    left: Math.random() * 100 + "%",
-                    top: Math.random() * 100 + "%",
-                    background: "rgba(0, 212, 170, 0.3)",
-                    animation: `float${i} 20s ease-in-out infinite`,
-                  }}
-                  animate={{
-                    y: [Math.random() * -20, 0, Math.random() * 20],
-                    x: [Math.random() * -10, 0, Math.random() * 10],
-                    opacity: [0.3, 0.8, 0.3],
-                  }}
-                />
-              ))}
-              {Array.from({ length: 3 }, (_, i) => (
-                <motion.div
-                  key={i + 8}
-                  className="absolute rounded-full"
-                  style={{
-                    width: Math.random() * 5 + 2,
-                    height: Math.random() * 5 + 2,
-                    left: Math.random() * 100 + "%",
-                    top: Math.random() * 100 + "%",
-                    background: "rgba(0, 212, 170, 0.2)",
-                    animation: `float${i + 8} 15s ease-in-out infinite`,
-                  }}
-                  animate={{
-                    y: [Math.random() * -30, 0, Math.random() * 30],
-                    x: [Math.random() * -15, 0, Math.random() * 15],
-                    opacity: [0.2, 0.6, 0.2],
-                  }}
-                />
-              ))}
-            </div>
           </div>
 
           {/* CTA Buttons */}
